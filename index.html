@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inspeções de Equipamentos</title>
+
+</head>
+
+<style>
+
+body{
+font-family:Arial;
+background:#f4f4f4;
+padding:20px;
+}
+
+.logo{
+text-align:center;
+margin-bottom:20px;
+}
+
+.logo img{
+max-width:300px;
+height:auto;
+display:block;
+margin:auto;
+}
+
+.menu{
+display:flex;
+justify-content:center;
+align-items:center;
+gap:10px;
+margin-bottom:20px;
+flex-wrap:nowrap;
+}
+
+.menu button{
+background:#8B1D2C;
+color:white;
+border:none;
+padding:10px;
+border-radius:5px;
+cursor:pointer;
+white-space:nowrap;
+width:auto !important;
+}
+
+.container{
+background:white;
+padding:20px;
+border-radius:10px;
+max-width:750px;
+margin:auto;
+}
+
+input,select,textarea{
+width:100%;
+padding:10px;
+margin-top:5px;
+margin-bottom:15px;
+}
+
+button{
+background:#8B1D2C;
+color:white;
+padding:12px;
+border:none;
+font-size:16px;
+}
+``
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="logo">
+<img src="logo-header.png" alt="Logolass="menu">
+
+</div>
+
+<h2>Inspeção de Equipamentos</h2>
+
+<div class="menu">
+<button onclick="mostrar('inspecao')">🏠 Nova Inspeção</button>
+
+<button onclick="mostrar('historico')">📋 Histórico</button>
+
+<button onclick="mostrar('pesquisa')">🔍 Pesquisar Equipamento</button>
+</div>
+
+<div id="inspecao">
+
+<label>Data</label>
+
+<input type="date" id="data">
+
+<label>Hora</label>
+
+<input type="time" id="hora">
+
+<label>Colaborador</label>
+<input type="text">
+
+<label>Área</label>
+ 
+<select>
+ 
+<option>Britagem</option>
+ 
+<option>Moagem</option>
+
+<option>Peneiramento</option>
+ 
+<option>Flotação</option>
+
+<option>Centrifugação</option>
+ 
+<option>Secagem</option>
+
+<option>Compactação</option>
+ 
+</select>
+<label>Equipamento</label>
+<input type="text">
+
+<label>Anomalia Encontrada</label>
+<textarea></textarea>
+
+<label>Criticidade</label>
+<select>
+<option>Baixa</option>
+<option>Média</option>
+<option>Alta</option>
+<option>Crítica</option>
+</select>
+
+<label>Foto</label>
+<input type="file">
+
+<button>Enviar Inspeção</button>
+<hr>
+
+</div>
+
+<div id="historico" style="display:none;">
+
+<h2>📋 Histórico de Inspeções</h2>
+
+<p>Nenhuma inspeção registrada.</p>
+
+</div>
+
+<hr>
+
+<div id="pesquisa" style="display:none;">
+
+<h2>🔍 Pesquisar Equipamento</h2>
+
+<input type="text" placeholder="Ex: 25RC01">
+
+<button>Pesquisar</button>
+
+</div>
+
+<script>
+document.getElementById("data").valueAsDate = new Date();
+
+
+const agora = new Date();
+ 
+document.getElementById("hora").value =
+
+String(agora.getHours()).padStart(2,'0') +
+
+":" +
+String(agora.getMinutes()).padStart(2,'0');
+function mostrar(secao){
+
+document.getElementById("inspecao").style.display = "none";
+
+document.getElementById("historico").style.display = "none";
+
+document.getElementById("pesquisa").style.display = "none";
+
+document.getElementById(secao).style.display = "block";
+}
+</script>
+</body>
+</html>
